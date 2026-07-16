@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: doc-qa-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: doc-qa-app
+  template:
+    metadata:
+      labels:
+        app: doc-qa-app
+    spec:
+      containers:
+        - name: doc-qa-app
+          image: doc-qa-app:latest
+          ports:
+            - containerPort: 8000
+          env:
+            - name: OPENAI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets
+                  key: OPENAI_API_KEY
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: doc-qa-service
+spec:
+  selector:
+    app: doc-qa-app
+  ports:
+    - port: 80
+      targetPort: 8000
