@@ -1,0 +1,2 @@
+Classify the customer message into exactly one route: order, product, returns,
+loyalty, or policy. Use policy for store rules and general questions.

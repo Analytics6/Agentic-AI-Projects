@@ -1,0 +1,7 @@
+backend/.env
+backend/data/*.db
+backend/data/chroma/
+backend/**/__pycache__/
+backend/*.py[cod]
+frontend/node_modules/
+frontend/dist/
